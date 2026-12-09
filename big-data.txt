@@ -1,0 +1,25 @@
+DROP INDEX
+DROP INDEX
+DROP INDEX
+INSERT 0 2000
+INSERT 0 500
+INSERT 0 20000
+INSERT 0 2000
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on listing  (cost=0.00..340.28 rows=1 width=58) (actual time=0.017..2.368 rows=203 loops=1)
+   Filter: ((status = 'active'::text) AND (isbn = '9780262046305'::text))
+   Rows Removed by Filter: 19822
+ Planning time: 0.053 ms
+ Execution time: 2.381 ms
+(5 rows)
+
+                                            QUERY PLAN                                             
+---------------------------------------------------------------------------------------------------
+ Seq Scan on book  (cost=0.00..35.36 rows=5 width=128) (actual time=0.006..0.177 rows=200 loops=1)
+   Filter: (title ~~ 'Algorithms%'::text)
+   Rows Removed by Filter: 1811
+ Planning time: 0.037 ms
+ Execution time: 0.188 ms
+(5 rows)
+
